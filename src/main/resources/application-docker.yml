@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    # Nota: cuando la app corre dentro de Docker Compose, el host es el nombre del servicio: postgres
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/catalog}
+    username: ${DB_USERNAME:catalog}
+    password: ${DB_PASSWORD:catalog}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000

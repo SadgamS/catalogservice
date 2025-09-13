@@ -1,0 +1,13 @@
+package com.ecommerce.catalogservice.infraestructure.persistence.jpa;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface ProductJpaRepository extends JpaRepository<ProductEntity, UUID> {
+
+    Optional<ProductEntity> findBySku(String sku);
+
+    boolean existsBySku(String sku);
+}
